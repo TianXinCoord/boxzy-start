@@ -7,7 +7,7 @@
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const money = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
  const mobile=matchMedia('(max-width:834px)');
- const controls=document.querySelector('.gallery-controls'), header=document.querySelector('.prizes .section-header'), mobileNav=document.querySelector('.mobile-gallery-nav'), middleForm=document.querySelector('.compact-signup'), desktopSignupSlot=document.querySelector('[data-desktop-signup-slot]');
+ const controls=document.querySelector('.gallery-controls'), header=document.querySelector('.prizes .section-header'), mobileNav=document.querySelector('.mobile-gallery-nav');
  const previous=document.querySelector('.previous'), next=document.querySelector('.next'), pageLabel=document.querySelector('.gallery-page');
  const order=[2,1,0,3,...items.map((_,i)=>i).slice(4)];
  const pageCount=Math.ceil(items.length/4);
@@ -30,9 +30,8 @@
  });
  const spacing = () => viewport.clientWidth * .166;
  function layout(){
-  document.querySelector('.value-note').textContent='Prizes shown are examples only. Actual prizes will be confirmed at launch.';
+  document.querySelector('.value-note').textContent='Prizes shown are examples only. See the app for available prizes.';
   (mobile.matches?mobileNav:header).append(controls);
-  (mobile.matches?document.querySelector('.prize-signup-slot'):desktopSignupSlot).append(middleForm);
   previous.setAttribute('aria-label',mobile.matches?'Previous prize page':'Previous prize');next.setAttribute('aria-label',mobile.matches?'Next prize page':'Next prize');
   paint();
  }
@@ -102,10 +101,4 @@
  if(items.length)select(2,false);
  mobile.addEventListener('change',layout);layout();
 
- document.querySelector('[data-get-notified]').addEventListener('click',e=>{
-  e.preventDefault();document.getElementById('top').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-  history.replaceState(null,'','#top');
-  const form=document.querySelector('.hero-signup');
-  (form.querySelector('.signup-confirmation:not([hidden])')||document.getElementById('hero-email')).focus({preventScroll:true});
- });
 })();
