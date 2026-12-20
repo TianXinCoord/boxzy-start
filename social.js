@@ -10,6 +10,7 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.removeAttribute('aria-disabled');
+      link.addEventListener('click', () => window.posthog?.capture('social_link_clicked', { network: link.dataset.social }));
       link.setAttribute('aria-label', link.getAttribute('aria-label').replace(/ \(opens in a new tab\)$/, '') + ' (opens in a new tab)');
     } catch (_) { /* Leave unconfigured accounts non-interactive. */ }
   });
