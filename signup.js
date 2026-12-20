@@ -2,7 +2,7 @@
  'use strict';
  const forms=[...document.querySelectorAll('[data-notify-form]')];
  const config=window.BOXZY_SIGNUP||{};
- const trace=(eventName,properties={})=>window.BOXZY_TRACE?.track(eventName,properties);
+ const track=(eventName,properties)=>{if(window.BOXZY_TRACE?.track){window.BOXZY_TRACE.track(eventName,properties);return;}try{window.posthog?.capture(eventName,properties);}catch{}};
  // Dedicated PostHog log helper: only the lines written below are exported, never console output or other app logs.
  const phLog=(level,message,attributes)=>{try{window.posthog?.logger?.[level]?.(message,attributes);}catch{/* Logging must never affect signup. */}};
  const url=new URL(location.href),preview=url.searchParams.get('signup-demo');
@@ -69,8 +69,8 @@
   }
   const email=e.input.value;render('submitting');busy(true);
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),config.timeoutMs||10000);
-  try{const result=await save(email,controller.signal);trace('signup_submitted',{result:result.alreadySubscribed?'returning':'success'});window.posthog?.capture('waitlist_signup_submitted',{result:result.alreadySubscribed?'returning':'success',platform:platform||null});phLog('info','waitlist signup saved',{result:result.alreadySubscribed?'returning':'success',platform:platform||null});remember();render(result.alreadySubscribed?'returning':'success');e.panel.focus({preventScroll:true});}
-  catch(error){window.posthog?.capture('waitlist_signup_failed',{platform:platform||null});phLog('error','waitlist signup failed',{platform:platform||null,error_name:error?.name||'Error'});entries.forEach(entry=>message(entry,'We couldn’t save your email. Please try again.','error',entry===e));}
+  try{const result=await save(email,controller.signal);const status=result.alreadySubscribed?'returning':'success';track('waitlist_signup_submitted',{result:status,platform:platform||null});phLog('info','waitlist signup saved',{result:status,platform:platform||null});remember();render(status);e.panel.focus({preventScroll:true});}
+  catch(error){track('waitlist_signup_failed',{platform:platform||null});phLog('error','waitlist signup failed',{platform:platform||null,error_name:error?.name||'Error'});entries.forEach(entry=>message(entry,'We couldn’t save your email. Please try again.','error',entry===e));}
   finally{clearTimeout(timeout);busy(false);}
  }
  if(demo&&preview==='before')render('idle');

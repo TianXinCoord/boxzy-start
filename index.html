@@ -23,7 +23,7 @@
         },
     })
  </script>
- <script src="social-config.js" defer></script><script src="social.js" defer></script><script src="prizes.js" defer></script><script src="app.js" defer></script><script src="signup-config.js" defer></script><script src="trace.js" defer></script><script src="download-config.js" defer></script><script src="download.js" defer></script><script src="motion.js" defer></script>
+ <script src="trace.js" defer></script><script src="social-config.js" defer></script><script src="social.js" defer></script><script src="prizes.js" defer></script><script src="app.js" defer></script><script src="signup-config.js" defer></script><script src="download-config.js" defer></script><script src="download.js" defer></script><script src="motion.js" defer></script>
 </head>
 <body class="bg-canvas font-sans text-ink antialiased">
 <svg class="absolute h-0 w-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -59,12 +59,12 @@
    <div id="hero-download" class="hero-signup download-cta relative"><div class="download-offer"><strong>3 free Starter Boxes</strong><span>First deposit matched up to $15.</span><small>New users only.</small></div><div class="download-actions"><a class="app-store-button" data-app-store role="link" aria-disabled="true" aria-label="Download BOXZY on the App Store"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a></div></div>
    <section class="hero-community" aria-labelledby="hero-follow-title">
     <h2 class="follow-label" id="hero-follow-title">Follow us</h2>
-    <a class="whatnot-profile" data-social="whatnot" href="https://www.whatnot.com/s/gAzZpMZs" target="_blank" rel="noopener noreferrer" aria-label="Follow BOXZY on Whatnot: visit @boxzy_io (opens in a new tab)" aria-describedby="whatnot-reputation">
+    <a class="whatnot-profile" data-social="whatnot" href="https://www.whatnot.com/s/gAzZpMZs" target="_blank" rel="noopener noreferrer" aria-label="Follow BOXZY on Whatnot: visit @boxzy_io (opens in a new tab)">
      <span class="social-icon social-icon-whatnot"><img src="assets/social/whatnot.svg" alt="" width="24" height="24"></span>
-      <span class="whatnot-identity social-account"><span class="social-platform">Whatnot</span><span class="account-name">@Boxzy_io</span></span>
-      <span class="whatnot-reputation" id="whatnot-reputation">
-       <span class="whatnot-rating"><svg class="rating-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"/></svg><span><b>4.9</b> <span class="review-count">(2,717 reviews)</span></span></span>
-       <span class="whatnot-sold"><b>42.3K</b> sold</span>
+      <span class="whatnot-identity social-account"><span class="social-platform">Whatnot</span><span class="account-name" data-whatnot-username>@Boxzy_io</span></span>
+      <span class="whatnot-reputation" id="whatnot-reputation" hidden>
+       <span class="whatnot-rating" data-whatnot-rating hidden><svg class="rating-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"/></svg><span><b data-whatnot-rating-value></b> <span class="review-count" data-whatnot-review-count></span></span></span>
+       <span class="whatnot-sold" data-whatnot-sold hidden><b data-whatnot-sold-count></b> sold</span>
       </span>
      <span class="whatnot-follow">Follow<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
     </a>

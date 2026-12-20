@@ -432,6 +432,8 @@
 .rating-star{width:15px;height:15px;fill:var(--gold);flex:none}
 .review-count{font-size:12px}
 .whatnot-sold{white-space:nowrap;border-left:1px solid #68645a;padding-left:12px}
+.whatnot-reputation[hidden],.whatnot-rating[hidden],.whatnot-sold[hidden]{display:none}
+.whatnot-rating[hidden]+.whatnot-sold{border-left:0;padding-left:0}
 .hero-community .hero-social-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0;list-style:none;padding:14px 0 0;margin:14px 0 0;border-top:1px solid #49463d}
 .hero-social-list li{display:flex;min-width:0}
 .hero-social-list a{border-radius:4px;text-decoration:none}
