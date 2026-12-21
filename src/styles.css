@@ -441,13 +441,13 @@
 .hero-social-list a{border-radius:4px;text-decoration:none}
 @media(min-width:835px){
  .hero-community{width:max-content;min-width:min(100%,500px);max-width:none}
- .hero-community .hero-social-list{grid-template-columns:repeat(4,max-content)}
+ .hero-community .hero-social-list{grid-template-columns:repeat(5,max-content);column-gap:20px}
  .hero{height:auto;min-height:57vw;max-height:none}
  .hero-copy{position:relative;top:auto;left:auto;margin-left:var(--gutter);padding:clamp(108px,8.6vw,165px) 0 44px}
 }
 @media(min-width:835px) and (max-width:1100px){
  .whatnot-profile{grid-template-columns:24px minmax(0,1fr) auto;column-gap:7px}
- .hero-community .hero-social-list{column-gap:12px}
+ .hero-community .hero-social-list{grid-template-columns:repeat(3,max-content);column-gap:16px;row-gap:8px}
 }
 @media(max-width:834px){
  .hero{padding-bottom:36px}
